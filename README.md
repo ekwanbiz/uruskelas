@@ -10,29 +10,22 @@ Laman web dan PWA untuk mengurus ejen yang menjual kod pendaftaran app guru.
 5. Admin urus app dan harga, ejen (gantung/aktifkan), jualan dan kod, dan yuran ejen.
 
 ## Status: demo
-- Data disimpan dalam pelayar (localStorage) melalui `src/db.js`. Akan ditukar ke Supabase.
-- Bayaran FPX adalah simulasi (`Payment` dalam `src/ui.jsx`). Akan ditukar ke ToyyibPay/Billplz.
+- Satu fail `index.html` sahaja (HTML, CSS dan JavaScript biasa, tanpa React). Dihoskan dengan GitHub Pages.
+- Data disimpan dalam pelayar (localStorage). Bayaran FPX adalah simulasi.
 - Kata laluan admin demo: `admin123`.
-- Nama app dan harga dalam `src/logic.js` (`seed`) adalah contoh.
+- Nama app dan harga dalam fungsi `seed()` adalah contoh.
 
-## Struktur
+## Fail
 ```
-src/logic.js     logik tulen (kod, harga, untung, tarikh) - diuji
-src/db.js        baca/tulis data
-src/ui.jsx       komponen kongsi (modal, bayaran, sidebar)
-src/pages/       satu fail untuk setiap halaman
-public/          manifest PWA, ikon, service worker
-tests/           ujian unit dan E2E
+index.html      seluruh laman (laman utama, daftar, dashboard ejen, kedai, beli, admin)
+manifest.json   tetapan PWA (pasang di telefon)
+sw.js           service worker (boleh buka tanpa internet)
+icon.svg        ikon app
+tests/e2e.js    ujian automatik aliran penuh
 ```
 
-## Arahan
+## Ujian
 ```
 npm install
-npm run dev        # jalankan di komputer
-npm run build      # bina ke folder dist
-npm test           # ujian unit
-npm run test:e2e   # ujian hujung-ke-hujung (selepas build)
+npm test
 ```
-
-## Netlify
-Build command `npm run build`, publish directory `dist` (sudah ditetapkan dalam `netlify.toml`).

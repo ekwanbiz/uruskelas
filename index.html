@@ -2,17 +2,643 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portal Ejen Urus Kelas</title>
 <meta name="theme-color" content="#252B36">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#586BEE; --primary-d:#4757d6; --primary-soft:#eef0fd;
+  --ink:#11151D; --slate:#252B36; --grey:#747D8C; --mist:#F3F4F6; --white:#fff;
+  --line:#e4e6eb; --ok:#1f8a5b; --ok-soft:#e7f5ee; --warn:#b45309; --warn-soft:#fdf3e6; --err:#c2410c;
+  --r-btn:10px; --r-card:14px; --r-dlg:18px;
+  --font:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--mist);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--grey)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Nav */
+.nav{background:var(--slate);color:#fff;position:sticky;top:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff}
+.brand:hover{text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700}
+.nav-links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav-links a{color:#cfd3dc;padding:8px 12px;border-radius:8px;font-size:14px}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06);text-decoration:none}
+.nav-links a.active{color:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:500;font-size:14px;padding:10px 16px;border-radius:var(--r-btn);border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-d)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:#c9cdd6}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--mist)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn-lg{padding:13px 22px;font-size:15px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Hero */
+.hero{background:var(--slate);color:#fff;padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;color:#aeb6ff;margin-bottom:16px}
+.hero h1{font-size:44px;font-weight:600;max-width:560px}
+.hero p.lead{color:#c3c8d2;font-size:17px;margin-top:18px;max-width:520px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-card{background:#2d3441;border:1px solid #38404f;border-radius:var(--r-dlg);padding:22px}
+.hero-card .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #38404f;font-size:14px}
+.hero-card .row:last-child{border-bottom:0}
+.hero-card .k{color:#aab1bd}
+.hero-card .big{font-size:28px;font-weight:600}
+
+/* Sections */
+section.block{padding:72px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{font-size:28px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-card);background:#fff;overflow:hidden}
+.step{padding:28px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-size:13px;color:var(--primary);font-weight:600}
+.step h3{font-size:17px;margin:8px 0 6px;font-weight:600}
+
+/* App list */
+.app-list{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.app-row{display:grid;grid-template-columns:48px 1fr auto auto;gap:18px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.app-row:last-child{border-bottom:0}
+.app-ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
+.app-row h3{font-size:16px;font-weight:600}
+.price{font-weight:600;font-size:16px;text-align:right}
+.price small{display:block;font-weight:400;color:var(--grey);font-size:12px}
+
+/* Cards / forms */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.center-page{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:40px 20px}
+.form-card{width:100%;max-width:440px}
+.form-card h1{font-size:24px;font-weight:600}
+.field{margin-top:16px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-btn);background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.field .help{font-size:12px;color:var(--grey);margin-top:4px}
+.field.invalid input{border-color:var(--err)}
+.field .errmsg{font-size:12px;color:var(--err);margin-top:4px;display:none}
+.field.invalid .errmsg{display:block}
+.alert{padding:12px 14px;border-radius:10px;font-size:14px;margin-top:16px}
+.alert-err{background:#fdeee8;color:var(--err)}
+.alert-info{background:var(--primary-soft);color:#3343b8}
+.alert-warn{background:var(--warn-soft);color:var(--warn)}
+.plan{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+.plan:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.plan input{accent-color:var(--primary)}
+.plan .p-price{margin-left:auto;font-weight:600}
+
+/* Dashboard */
+.dash{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 12px}
+.side .who{padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.side .who b{display:block}
+.side button{display:flex;width:100%;text-align:left;font:inherit;font-size:14px;padding:9px 10px;border:0;background:transparent;border-radius:8px;cursor:pointer;color:var(--ink)}
+.side button:hover{background:var(--mist)}
+.side button.on{background:var(--primary-soft);color:#3343b8;font-weight:500}
+.main{padding:28px 32px;min-width:0}
+.main h1{font-size:24px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .v{font-size:22px;font-weight:600;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--grey);font-size:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.table-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:auto}
+.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--mist);color:var(--grey)}
+.pill-ok{background:var(--ok-soft);color:var(--ok)}
+.pill-warn{background:var(--warn-soft);color:var(--warn)}
+.profit{color:var(--ok);font-weight:500}
+.inline-input{width:90px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;text-align:right}
+.actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.linkbox{display:flex;gap:8px;align-items:center;background:var(--mist);border-radius:10px;padding:10px 12px;font-size:13px;overflow:hidden}
+.linkbox span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--grey)}
+
+/* Buy page */
+.buy{display:grid;grid-template-columns:1fr 400px;gap:28px;padding:40px 20px;max-width:1000px;margin:0 auto}
+.buy .head{display:flex;gap:16px;align-items:center}
+.buy .head .app-ico{width:64px;height:64px;border-radius:16px;font-size:22px}
+.buy h1{font-size:28px;font-weight:600}
+.feat{margin:20px 0 0;padding:0;list-style:none}
+.feat li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+.feat li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);margin-top:8px;flex:none}
+.summary{position:sticky;top:80px;align-self:start}
+.summary .total{display:flex;justify-content:space-between;font-size:20px;font-weight:600;padding:14px 0;border-top:1px solid var(--line);margin-top:14px}
+.seller{font-size:13px;color:var(--grey);margin-top:6px}
+
+/* Code result */
+.code-box{background:var(--slate);color:#fff;border-radius:var(--r-card);padding:22px;text-align:center;margin:18px 0}
+.code-box .code{font-size:24px;font-weight:600;letter-spacing:.06em;margin:8px 0 14px;word-break:break-all}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(17,21,29,.5);display:grid;place-items:center;padding:20px;z-index:50;animation:fade .2s}
+.modal{background:#fff;border-radius:var(--r-dlg);max-width:420px;width:100%;padding:24px;animation:rise .2s}
+.gw-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bank{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bank button{font:inherit;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.bank button.on{border-color:var(--primary);background:var(--primary-soft)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;animation:rise .2s}
+.demo-bar{background:var(--warn-soft);color:var(--warn);font-size:13px;text-align:center;padding:6px 12px}
+footer{padding:32px 0;color:var(--grey);font-size:13px;border-top:1px solid var(--line);background:#fff}
+
+/* Mobile */
+.tabbar{display:none}
+@media (max-width:860px){
+  .hero{padding:48px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:32px}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .app-row{grid-template-columns:44px 1fr;row-gap:10px}
+  .app-row .price{text-align:left;grid-column:2}
+  .app-row .btn{grid-column:1/-1}
+  .dash{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:20px 16px 90px}
+  .stats{grid-template-columns:1fr 1fr}
+  .buy{grid-template-columns:1fr;padding:24px 16px}
+  .summary{position:static}
+  .nav-links .hide-m{display:none}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{flex:1;font:inherit;font-size:12px;padding:12px 4px;border:0;background:none;color:var(--grey);cursor:pointer}
+  .tabbar button.on{color:var(--primary);font-weight:600}
+  .mtable thead{display:none}
+  .mtable tr{display:block;border-bottom:1px solid var(--line);padding:10px 4px}
+  .mtable td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 12px;text-align:right}
+  .mtable td::before{content:attr(data-l);color:var(--grey);font-size:12px;text-align:left}
+  .mtable td.actions{justify-content:flex-end}
+  .mtable td.actions::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
+<div class="demo-bar">Mod demo: data disimpan dalam pelayar ini sahaja dan pembayaran adalah simulasi.</div>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#/"><span class="brand-mark">UK</span><span>Urus Kelas <span style="color:#aab1bd;font-weight:400">Ejen</span></span></a>
+  <div class="nav-links" id="navlinks"></div>
+</div></nav>
+<div id="app"></div>
+<div id="layer"></div>
+
+<script>
+/* ===== Data (localStorage) ===== */
+const KEY='uk_portal_v1';
+const COLORS=['#586BEE','#1f8a5b','#c2410c','#7c3aed','#0e7490','#b45309'];
+function seed(){
+  return {
+    settings:{adminPass:'admin123',fees:{bulanan:20,tahunan:150}},
+    apps:[
+      {id:'edutrack',name:'EduTrack',prefix:'EDU',desc:'Rekod kehadiran, markah dan perkembangan murid dalam satu tempat.',features:['Kehadiran harian','Rekod markah & PBD','Laporan ringkas untuk ibu bapa'],agentPrice:25,retailPrice:39,color:COLORS[0],active:true},
+      {id:'banksoalan',name:'Bank Soalan Matematik',prefix:'BSM',desc:'Bank soalan Matematik T1–T3 format UASA, siap dengan jawapan.',features:['Soalan ikut topik','Format UASA','Cetak lembaran kerja'],agentPrice:15,retailPrice:25,color:COLORS[1],active:true},
+      {id:'terokamath',name:'TerokaMath',prefix:'TRM',desc:'Pembelajaran Matematik interaktif untuk murid ikut bab KSSM.',features:['Aktiviti interaktif','Ikut bab KSSM','Sesuai untuk kelas & rumah'],agentPrice:20,retailPrice:35,color:COLORS[3],active:true}
+    ],
+    agents:[], orders:[], codes:[]
+  };
+}
+let db; try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db){db=seed();save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+let session=JSON.parse(sessionStorage.getItem('uk_sess')||'null');
+function setSession(s){session=s;sessionStorage.setItem('uk_sess',JSON.stringify(s))}
+
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM'+Number(n).toFixed(2);
+const today=()=>new Date().toISOString();
+const fmtDate=d=>new Date(d).toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'});
+function rand(n){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const a=crypto.getRandomValues(new Uint32Array(n));for(const x of a)s+=c[x%c.length];return s}
+function genCode(app){let code;do{code=`${app.prefix}-${rand(4)}-${rand(4)}-${rand(4)}`}while(db.codes.some(c=>c.code===code));return code}
+function genAgentId(){let id;do{id='EJ'+(1000+Math.floor(Math.random()*9000))}while(db.agents.some(a=>a.id===id));return id}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Disalin')}catch(e){prompt('Salin teks ini:',txt)}}
+const baseUrl=()=>location.href.split('#')[0];
+const shareLink=(agentId,appId)=>appId?`${baseUrl()}#/beli/${appId}?ref=${agentId}`:`${baseUrl()}#/kedai/${agentId}`;
+const appById=id=>db.apps.find(a=>a.id===id);
+const agentById=id=>db.agents.find(a=>a.id===id);
+const icon=a=>`<div class="app-ico" style="background:${a.color}">${esc(a.name.slice(0,2).toUpperCase())}</div>`;
+function sellPrice(agent,app){const p=agent?.prices?.[app.id];return p&&p>=app.agentPrice?p:app.retailPrice}
+function agentActive(a){return a&&a.status==='aktif'&&new Date(a.expires)>new Date()}
+
+/* ===== Router ===== */
+function parse(){const h=location.hash.slice(1)||'/';const [path,qs]=h.split('?');return {parts:path.split('/').filter(Boolean),q:new URLSearchParams(qs||'')}}
+function nav(){
+  const l=$('#navlinks');
+  if(session?.role==='agent') l.innerHTML=`<a href="#/ejen">Dashboard</a><a class="hide-m" href="#/kedai/${session.id}">Kedai saya</a><a href="#" data-act="logout">Log keluar</a>`;
+  else if(session?.role==='admin') l.innerHTML=`<a href="#/admin">Admin</a><a href="#" data-act="logout">Log keluar</a>`;
+  else l.innerHTML=`<a class="hide-m" href="#/#apps">Aplikasi</a><a href="#/login">Log masuk</a><a class="btn btn-primary btn-sm" href="#/daftar" style="color:#fff">Jadi ejen</a>`;
+}
+function render(){
+  const {parts,q}=parse();nav();window.scrollTo(0,0);
+  const r=parts[0]||'';
+  if(r===''||r==='#apps')return pageHome();
+  if(r==='daftar')return pageRegister();
+  if(r==='login')return pageLogin();
+  if(r==='ejen')return session?.role==='agent'?pageAgent(parts[1]||'apps'):go('#/login');
+  if(r==='kedai')return pageStore(parts[1]);
+  if(r==='beli')return pageBuy(parts[1],q.get('ref'));
+  if(r==='admin')return session?.role==='admin'?pageAdmin(parts[1]||'apps'):pageAdminLogin();
+  $('#app').innerHTML=`<div class="center-page"><div class="card form-card"><h1>Halaman tidak dijumpai</h1><p class="muted" style="margin-top:8px">Pautan ini tidak wujud.</p><a class="btn btn-primary" style="margin-top:16px" href="#/">Ke laman utama</a></div></div>`;
+}
+function go(h){location.hash=h}
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act="logout"]');
+  if(a){e.preventDefault();setSession(null);go('#/')}
+});
+
+/* ===== Home ===== */
+function pageHome(){
+  const apps=db.apps.filter(a=>a.active);
+  const best=apps.reduce((m,a)=>Math.max(m,a.retailPrice-a.agentPrice),0);
+  $('#app').innerHTML=`
+  <header class="hero"><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Program ejen aplikasi guru</span>
+      <h1>Jual app pengurusan kelas. Kod pendaftaran dijana secara automatik.</h1>
+      <p class="lead">Langgan sebagai ejen, kongsi pautan promosi anda, dan setiap pembelian terus menghasilkan kod untuk pembeli. Anda simpan beza harga ejen dan harga jualan.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#/daftar">Daftar sebagai ejen</a>
+        <a class="btn btn-light btn-lg" href="#/login">Saya sudah ejen</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Contoh pengiraan untung">
+      <div class="small" style="color:#aab1bd;margin-bottom:6px">Contoh satu jualan</div>
+      ${apps[0]?`
+      <div class="row"><span class="k">App</span><span>${esc(apps[0].name)}</span></div>
+      <div class="row"><span class="k">Harga cadangan jualan</span><span>${rm(apps[0].retailPrice)}</span></div>
+      <div class="row"><span class="k">Harga ejen</span><span>${rm(apps[0].agentPrice)}</span></div>
+      <div class="row"><span class="k">Untung anda</span><span class="big">${rm(apps[0].retailPrice-apps[0].agentPrice)}</span></div>`:''}
+    </div>
+  </div></header>
+
+  <section class="block"><div class="wrap">
+    <div class="section-head"><h2>Cara ia berfungsi</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Langgan jadi ejen</h3><p class="muted">Pilih pelan bulanan atau tahunan. Anda terima ID ejen sendiri untuk log masuk.</p></div>
+      <div class="step"><div class="n">02</div><h3>Kongsi pautan</h3><p class="muted">Setiap app ada pautan promosi bertanda ID anda. Kongsi di WhatsApp, Telegram atau media sosial.</p></div>
+      <div class="step"><div class="n">03</div><h3>Pembeli dapat kod</h3><p class="muted">Pembeli tekan Beli dan bayar. Kod pendaftaran dijana serta-merta, dan jualan direkod untuk anda.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="apps" style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><h2>Aplikasi yang dijual</h2><p class="muted" style="margin-top:6px">${apps.length} aplikasi. Untung ejen sehingga ${rm(best)} setiap jualan.</p></div></div>
+    <div class="app-list">${apps.map(a=>`
+      <div class="app-row">${icon(a)}
+        <div><h3>${esc(a.name)}</h3><p class="muted small">${esc(a.desc)}</p></div>
+        <div class="price">${rm(a.retailPrice)}<small>sekali bayar</small></div>
+        <a class="btn btn-secondary" href="#/beli/${a.id}">Beli</a>
+      </div>`).join('')}</div>
+  </div></section>
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>Portal Ejen Urus Kelas</span><a href="#/admin">Log masuk admin</a></div></footer>`;
+  if(location.hash.includes('#apps'))setTimeout(()=>$('#apps')?.scrollIntoView(),0);
+}
+
+/* ===== Register ===== */
+function pageRegister(){
+  const f=db.settings.fees;
+  $('#app').innerHTML=`<div class="center-page"><form class="card form-card" id="regf" novalidate>
+    <h1>Daftar sebagai ejen</h1>
+    <p class="muted" style="margin-top:6px">Isi maklumat, pilih pelan, dan bayar yuran langganan.</p>
+    <div class="field"><label for="r-name">Nama penuh</label><input id="r-name" autocomplete="name" required><div class="errmsg">Sila isi nama.</div></div>
+    <div class="field"><label for="r-phone">No. telefon (WhatsApp)</label><input id="r-phone" inputmode="tel" placeholder="0123456789" required><div class="errmsg">Nombor telefon tidak sah.</div></div>
+    <div class="field"><label for="r-email">E-mel</label><input id="r-email" type="email" autocomplete="email" required><div class="errmsg">E-mel tidak sah atau sudah didaftar.</div></div>
+    <div class="field"><label for="r-pass">Kata laluan</label><input id="r-pass" type="password" autocomplete="new-password" required><div class="help">Sekurang-kurangnya 6 aksara.</div><div class="errmsg">Kata laluan terlalu pendek.</div></div>
+    <div class="field"><label>Pelan langganan</label>
+      <label class="plan"><input type="radio" name="plan" value="bulanan" checked><span>Bulanan<br><span class="small muted">Diperbaharui setiap bulan</span></span><span class="p-price">${rm(f.bulanan)}</span></label>
+      <label class="plan"><input type="radio" name="plan" value="tahunan"><span>Tahunan<br><span class="small muted">Jimat berbanding bulanan</span></span><span class="p-price">${rm(f.tahunan)}</span></label>
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" style="margin-top:20px">Teruskan ke pembayaran</button>
+    <p class="small muted" style="margin-top:14px;text-align:center">Sudah ada akaun? <a href="#/login">Log masuk</a></p>
+  </form></div>`;
+  $('#regf').onsubmit=e=>{
+    e.preventDefault();
+    const v=id=>$(id).value.trim();
+    const checks=[['#r-name',v('#r-name').length>1],['#r-phone',/^0\d{8,10}$/.test(v('#r-phone').replace(/[\s-]/g,''))],['#r-email',/^\S+@\S+\.\S+$/.test(v('#r-email'))&&!db.agents.some(a=>a.email===v('#r-email').toLowerCase())],['#r-pass',$('#r-pass').value.length>=6]];
+    let ok=true;checks.forEach(([id,good])=>{$(id).closest('.field').classList.toggle('invalid',!good);if(!good)ok=false});
+    if(!ok)return;
+    const plan=document.querySelector('[name=plan]:checked').value;
+    const amount=db.settings.fees[plan];
+    payment({title:`Yuran ejen (${plan})`,amount,onPaid(){
+      const id=genAgentId();const exp=new Date();plan==='tahunan'?exp.setFullYear(exp.getFullYear()+1):exp.setMonth(exp.getMonth()+1);
+      db.agents.push({id,name:v('#r-name'),phone:v('#r-phone').replace(/[\s-]/g,''),email:v('#r-email').toLowerCase(),pass:$('#r-pass').value,plan,status:'aktif',joined:today(),expires:exp.toISOString(),prices:{}});
+      save();setSession({role:'agent',id});
+      modal(`<h2 style="font-size:20px">Selamat datang, ejen!</h2><p class="muted" style="margin-top:8px">Simpan ID ejen anda. Anda guna ID ini atau e-mel untuk log masuk.</p>
+        <div class="code-box"><div class="small" style="color:#aab1bd">ID ejen</div><div class="code mono">${id}</div></div>
+        <button class="btn btn-primary btn-block" data-close>Ke dashboard</button>`,()=>go('#/ejen'));
+    }});
+  };
+}
+
+/* ===== Login ===== */
+function pageLogin(){
+  $('#app').innerHTML=`<div class="center-page"><form class="card form-card" id="lf">
+    <h1>Log masuk ejen</h1>
+    <p class="muted" style="margin-top:6px">Guna ID ejen (contoh EJ1234) atau e-mel.</p>
+    <div class="field"><label for="l-id">ID ejen atau e-mel</label><input id="l-id" autocomplete="username" required></div>
+    <div class="field"><label for="l-pass">Kata laluan</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+    <div id="lerr"></div>
+    <button class="btn btn-primary btn-block btn-lg" style="margin-top:20px">Log masuk</button>
+    <p class="small muted" style="margin-top:14px;text-align:center">Belum ejen? <a href="#/daftar">Daftar sekarang</a></p>
+  </form></div>`;
+  $('#lf').onsubmit=e=>{
+    e.preventDefault();
+    const idv=$('#l-id').value.trim();const a=db.agents.find(x=>x.id.toUpperCase()===idv.toUpperCase()||x.email===idv.toLowerCase());
+    if(!a||a.pass!==$('#l-pass').value){$('#lerr').innerHTML=`<div class="alert alert-err">ID/e-mel atau kata laluan salah.</div>`;return}
+    if(a.status==='digantung'){$('#lerr').innerHTML=`<div class="alert alert-err">Akaun ini digantung. Hubungi admin.</div>`;return}
+    setSession({role:'agent',id:a.id});go('#/ejen');
+  };
+}
+
+/* ===== Agent dashboard ===== */
+function agentSidebar(tab,a){
+  const items=[['apps','Aplikasi & harga'],['jualan','Jualan saya'],['promosi','Promosi'],['akaun','Akaun & langganan']];
+  return {side:`<aside class="side"><div class="who"><b>${esc(a.name)}</b><span class="small muted mono">${a.id}</span></div>${items.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('#/ejen/${k}')">${l}</button>`).join('')}</aside>`,
+    tabbar:`<nav class="tabbar">${items.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('#/ejen/${k}')">${l.split(' ')[0]}</button>`).join('')}</nav>`};
+}
+function pageAgent(tab){
+  const a=agentById(session.id);if(!a){setSession(null);return go('#/login')}
+  const orders=db.orders.filter(o=>o.agentId===a.id).sort((x,y)=>y.date.localeCompare(x.date));
+  const profit=orders.reduce((s,o)=>s+o.profit,0);
+  const month=new Date().toISOString().slice(0,7);
+  const mOrders=orders.filter(o=>o.date.startsWith(month));
+  const {side,tabbar}=agentSidebar(tab,a);
+  const active=agentActive(a);
+  let body='';
+  const warn=active?'':`<div class="alert alert-warn">Langganan anda telah tamat. Pautan promosi anda tidak boleh digunakan untuk membeli sehingga anda memperbaharui langganan. <a href="#/ejen/akaun">Perbaharui</a></div>`;
+  if(tab==='apps'){
+    body=`<h1>Aplikasi & harga</h1><p class="muted" style="margin-top:4px">Tetapkan harga jualan anda (tidak boleh kurang dari harga ejen), kemudian kongsi pautan.</p>${warn}
+    <div class="stats">
+      <div class="stat"><div class="small muted">Jualan bulan ini</div><div class="v">${mOrders.length}</div></div>
+      <div class="stat"><div class="small muted">Untung bulan ini</div><div class="v">${rm(mOrders.reduce((s,o)=>s+o.profit,0))}</div></div>
+      <div class="stat"><div class="small muted">Jumlah jualan</div><div class="v">${orders.length}</div></div>
+      <div class="stat"><div class="small muted">Jumlah untung</div><div class="v">${rm(profit)}</div></div>
+    </div>
+    <div class="table-card"><table class="mtable"><thead><tr><th>Aplikasi</th><th class="num">Harga ejen</th><th class="num">Harga cadangan</th><th class="num">Harga jualan anda</th><th class="num">Untung</th><th></th></tr></thead><tbody>
+    ${db.apps.filter(x=>x.active).map(x=>{const sp=sellPrice(a,x);return `<tr>
+      <td data-l="Aplikasi"><div style="display:flex;gap:10px;align-items:center"><div class="app-ico" style="background:${x.color};width:32px;height:32px;border-radius:8px;font-size:12px">${esc(x.name.slice(0,2).toUpperCase())}</div><b style="font-weight:500">${esc(x.name)}</b></div></td>
+      <td class="num" data-l="Harga ejen">${rm(x.agentPrice)}</td>
+      <td class="num" data-l="Harga cadangan">${rm(x.retailPrice)}</td>
+      <td class="num" data-l="Harga jualan anda"><input class="inline-input" type="number" min="${x.agentPrice}" step="1" value="${sp}" data-price="${x.id}" aria-label="Harga jualan ${esc(x.name)}"></td>
+      <td class="num profit" data-l="Untung" id="pf-${x.id}">${rm(sp-x.agentPrice)}</td>
+      <td class="actions"><button class="btn btn-secondary btn-sm" data-copy="${x.id}">Salin pautan</button><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(promoText(x,sp,shareLink(a.id,x.id)))}">WhatsApp</a></td>
+    </tr>`}).join('')}</tbody></table></div>`;
+  }
+  if(tab==='jualan'){
+    body=`<h1>Jualan saya</h1><p class="muted" style="margin-top:4px">Setiap pembelian melalui pautan anda, berserta kod yang dijana.</p>
+    <div class="table-card" style="margin-top:20px">${orders.length?`<table class="mtable"><thead><tr><th>Tarikh</th><th>Pembeli</th><th>Aplikasi</th><th>Kod</th><th class="num">Harga</th><th class="num">Untung</th></tr></thead><tbody>
+    ${orders.map(o=>`<tr><td data-l="Tarikh">${fmtDate(o.date)}</td><td data-l="Pembeli">${esc(o.buyerName)}<div class="small muted">${esc(o.buyerPhone)}</div></td><td data-l="Aplikasi">${esc(appById(o.appId)?.name||o.appId)}</td><td data-l="Kod" class="mono small">${o.code}</td><td class="num" data-l="Harga">${rm(o.price)}</td><td class="num profit" data-l="Untung">${rm(o.profit)}</td></tr>`).join('')}
+    </tbody></table>`:`<div class="empty">Belum ada jualan. Kongsi pautan promosi anda untuk mula.<div style="margin-top:12px"><a class="btn btn-primary" href="#/ejen/promosi">Ke promosi</a></div></div>`}</div>`;
+  }
+  if(tab==='promosi'){
+    const store=shareLink(a.id);
+    body=`<h1>Promosi</h1><p class="muted" style="margin-top:4px">Kongsi kedai anda (semua app) atau pautan app tertentu.</p>${warn}
+    <div class="card" style="margin-top:20px"><h3 style="font-size:16px;font-weight:600">Pautan kedai anda</h3><p class="small muted" style="margin:4px 0 12px">Pembeli nampak semua app dengan harga jualan anda.</p>
+      <div class="linkbox"><span class="mono">${esc(store)}</span><button class="btn btn-secondary btn-sm" data-copytxt="${esc(store)}">Salin</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Aplikasi untuk guru, siap kod pendaftaran segera: '+store)}">Kongsi di WhatsApp</a><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(store)}">Telegram</a><a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(store)}">Facebook</a></div>
+    </div>
+    ${db.apps.filter(x=>x.active).map(x=>{const sp=sellPrice(a,x);const t=promoText(x,sp,shareLink(a.id,x.id));return `<div class="card" style="margin-top:12px">
+      <div style="display:flex;gap:12px;align-items:center">${icon(x)}<div><h3 style="font-size:16px;font-weight:600">${esc(x.name)}</h3><span class="small muted">Harga jualan anda ${rm(sp)}</span></div></div>
+      <p class="small muted" style="margin-top:12px">Ayat promosi siap salin:</p>
+      <div class="linkbox" style="white-space:pre-wrap;align-items:flex-start"><span style="white-space:pre-wrap">${esc(t)}</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-secondary btn-sm" data-copytxt="${esc(t)}">Salin ayat</button><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp</a></div>
+    </div>`}).join('')}`;
+  }
+  if(tab==='akaun'){
+    const f=db.settings.fees;
+    body=`<h1>Akaun & langganan</h1>
+    <div class="card" style="margin-top:20px;max-width:560px">
+      <table><tbody>
+        <tr><td class="muted">ID ejen</td><td class="mono">${a.id}</td></tr>
+        <tr><td class="muted">Nama</td><td>${esc(a.name)}</td></tr>
+        <tr><td class="muted">E-mel</td><td>${esc(a.email)}</td></tr>
+        <tr><td class="muted">Telefon</td><td>${esc(a.phone)}</td></tr>
+        <tr><td class="muted">Pelan</td><td style="text-transform:capitalize">${a.plan}</td></tr>
+        <tr><td class="muted">Status</td><td>${active?'<span class="pill pill-ok">Aktif</span>':'<span class="pill pill-warn">Tamat</span>'}</td></tr>
+        <tr><td class="muted">Tamat pada</td><td>${fmtDate(a.expires)}</td></tr>
+      </tbody></table>
+      <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-primary" data-renew="bulanan">Perbaharui sebulan (${rm(f.bulanan)})</button><button class="btn btn-secondary" data-renew="tahunan">Perbaharui setahun (${rm(f.tahunan)})</button></div>
+    </div>`;
+  }
+  $('#app').innerHTML=`<div class="dash">${side}<main class="main">${body}</main></div>${tabbar}`;
+  // events
+  document.querySelectorAll('[data-price]').forEach(inp=>inp.onchange=()=>{
+    const x=appById(inp.dataset.price);let v=Math.round(Number(inp.value));
+    if(!(v>=x.agentPrice)){v=x.agentPrice;toast('Harga tidak boleh kurang dari harga ejen')}
+    a.prices[x.id]=v;save();pageAgent(tab);toast('Harga disimpan');
+  });
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(shareLink(a.id,b.dataset.copy)));
+  document.querySelectorAll('[data-copytxt]').forEach(b=>b.onclick=()=>copy(b.dataset.copytxt));
+  document.querySelectorAll('[data-renew]').forEach(b=>b.onclick=()=>{
+    const plan=b.dataset.renew;payment({title:`Perbaharui langganan (${plan})`,amount:db.settings.fees[plan],onPaid(){
+      const base=new Date(Math.max(Date.now(),new Date(a.expires)));plan==='tahunan'?base.setFullYear(base.getFullYear()+1):base.setMonth(base.getMonth()+1);
+      a.expires=base.toISOString();a.plan=plan;a.status='aktif';save();pageAgent('akaun');toast('Langganan diperbaharui');
+    }});
+  });
+}
+function promoText(app,price,link){return `${app.name}\n${app.desc}\n\nHarga: ${rm(price)} sahaja. Kod pendaftaran terus dihantar selepas bayaran.\n\nBeli di sini: ${link}`}
+
+/* ===== Public store of an agent ===== */
+function pageStore(agentId){
+  const a=agentById(agentId);
+  if(!a)return $('#app').innerHTML=`<div class="center-page"><div class="card form-card"><h1>Kedai tidak dijumpai</h1><p class="muted" style="margin-top:8px">ID ejen ini tidak wujud.</p><a class="btn btn-primary" style="margin-top:16px" href="#/">Ke laman utama</a></div></div>`;
+  $('#app').innerHTML=`<section class="block" style="padding-top:40px"><div class="wrap">
+    <p class="small muted">Kedai ejen</p><h1 style="font-size:30px;font-weight:600;margin-top:4px">${esc(a.name)}</h1>
+    <p class="muted" style="margin-top:6px">Pilih aplikasi. Kod pendaftaran dijana sebaik bayaran berjaya.</p>
+    ${agentActive(a)?'':'<div class="alert alert-warn">Kedai ejen ini tidak aktif buat masa ini.</div>'}
+    <div class="app-list" style="margin-top:24px">${db.apps.filter(x=>x.active).map(x=>`
+      <div class="app-row">${icon(x)}<div><h3>${esc(x.name)}</h3><p class="muted small">${esc(x.desc)}</p></div>
+      <div class="price">${rm(sellPrice(a,x))}<small>sekali bayar</small></div>
+      <a class="btn btn-primary" href="#/beli/${x.id}?ref=${a.id}">Beli</a></div>`).join('')}</div>
+  </div></section>`;
+}
+
+/* ===== Buy page ===== */
+function pageBuy(appId,ref){
+  const x=appById(appId);
+  if(!x||!x.active)return $('#app').innerHTML=`<div class="center-page"><div class="card form-card"><h1>Aplikasi tidak dijumpai</h1><a class="btn btn-primary" style="margin-top:16px" href="#/">Ke laman utama</a></div></div>`;
+  const ag=ref?agentById(ref):null;const valid=ag&&agentActive(ag);
+  const price=valid?sellPrice(ag,x):x.retailPrice;
+  $('#app').innerHTML=`<div class="buy">
+    <div>
+      <div class="head">${icon(x)}<div><h1>${esc(x.name)}</h1><p class="muted">${esc(x.desc)}</p></div></div>
+      <ul class="feat">${x.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="alert alert-info" style="margin-top:20px">Selepas bayaran berjaya, kod pendaftaran akan dipaparkan di skrin dan dihantar ke e-mel anda. Masukkan kod itu di halaman pendaftaran ${esc(x.name)}.</div>
+    </div>
+    <form class="card summary" id="bf" novalidate>
+      <h2 style="font-size:18px;font-weight:600">Maklumat pembeli</h2>
+      ${valid?`<p class="seller">Dijual oleh ejen ${esc(ag.name)} (${ag.id})</p>`:ref?`<p class="seller">Ejen ${esc(ref)} tidak aktif. Anda membeli terus dari kami.</p>`:''}
+      <div class="field"><label for="b-name">Nama</label><input id="b-name" autocomplete="name" required><div class="errmsg">Sila isi nama.</div></div>
+      <div class="field"><label for="b-email">E-mel</label><input id="b-email" type="email" autocomplete="email" required><div class="errmsg">E-mel tidak sah.</div></div>
+      <div class="field"><label for="b-phone">No. telefon</label><input id="b-phone" inputmode="tel" required><div class="errmsg">Nombor telefon tidak sah.</div></div>
+      <div class="total"><span>Jumlah</span><span>${rm(price)}</span></div>
+      <button class="btn btn-primary btn-block btn-lg">Beli sekarang</button>
+      <p class="small muted" style="margin-top:10px;text-align:center">Bayaran melalui FPX (simulasi dalam demo)</p>
+    </form>
+  </div>`;
+  $('#bf').onsubmit=e=>{
+    e.preventDefault();const v=id=>$(id).value.trim();
+    const checks=[['#b-name',v('#b-name').length>1],['#b-email',/^\S+@\S+\.\S+$/.test(v('#b-email'))],['#b-phone',/^0\d{8,10}$/.test(v('#b-phone').replace(/[\s-]/g,''))]];
+    let ok=true;checks.forEach(([id,g])=>{$(id).closest('.field').classList.toggle('invalid',!g);if(!g)ok=false});if(!ok)return;
+    payment({title:x.name,amount:price,onPaid(){
+      const code=genCode(x);const agentId=valid?ag.id:null;
+      const order={id:'ORD'+Date.now(),date:today(),appId:x.id,agentId,buyerName:v('#b-name'),buyerEmail:v('#b-email'),buyerPhone:v('#b-phone'),price,profit:agentId?price-x.agentPrice:0,code};
+      db.orders.push(order);db.codes.push({code,appId:x.id,orderId:order.id,used:false});save();
+      $('#app').innerHTML=`<div class="center-page"><div class="card form-card" style="max-width:480px">
+        <span class="pill pill-ok">Bayaran berjaya</span>
+        <h1 style="margin-top:12px">Terima kasih, ${esc(order.buyerName)}</h1>
+        <p class="muted" style="margin-top:6px">Ini kod pendaftaran ${esc(x.name)} anda. Salinan juga dihantar ke ${esc(order.buyerEmail)}.</p>
+        <div class="code-box"><div class="small" style="color:#aab1bd">Kod pendaftaran</div><div class="code mono">${code}</div><button class="btn btn-light btn-sm" id="cc">Salin kod</button></div>
+        <p class="small muted">No. pesanan: <span class="mono">${order.id}</span></p>
+        <a class="btn btn-secondary btn-block" style="margin-top:16px" href="${agentId?'#/kedai/'+agentId:'#/'}">Kembali</a>
+      </div></div>`;
+      $('#cc').onclick=()=>copy(code);
+    }});
+  };
+}
+
+/* ===== Payment (simulation) ===== */
+function payment({title,amount,onPaid}){
+  const banks=['Maybank2u','CIMB Clicks','Bank Islam','RHB Now','Public Bank','BSN'];
+  modal(`<div class="gw-head"><b>Bayaran FPX</b><span class="pill">Simulasi</span></div>
+    <div style="display:flex;justify-content:space-between"><span class="muted">${esc(title)}</span><b>${rm(amount)}</b></div>
+    <p class="small muted" style="margin-top:14px">Pilih bank</p>
+    <div class="bank">${banks.map((b,i)=>`<button type="button" class="${i===0?'on':''}" data-bank>${b}</button>`).join('')}</div>
+    <button class="btn btn-primary btn-block btn-lg" style="margin-top:18px" id="paybtn">Bayar ${rm(amount)}</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:6px" data-close>Batal</button>`);
+  document.querySelectorAll('[data-bank]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-bank]').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+  $('#paybtn').onclick=()=>{const b=$('#paybtn');b.disabled=true;b.textContent='Memproses...';setTimeout(()=>{closeModal();onPaid()},900)};
+}
+let onModalClose=null;
+function modal(html,onClose){onModalClose=onClose||null;$('#layer').innerHTML=`<div class="modal-bg" role="dialog" aria-modal="true"><div class="modal">${html}</div></div>`;
+  $('#layer').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeModal();onModalClose&&onModalClose()});
+  $('#layer').querySelector('button')?.focus()}
+function closeModal(){$('#layer').innerHTML=''}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').innerHTML)closeModal()});
+
+/* ===== Admin ===== */
+function pageAdminLogin(){
+  $('#app').innerHTML=`<div class="center-page"><form class="card form-card" id="af">
+    <h1>Log masuk admin</h1><p class="muted" style="margin-top:6px">Kata laluan demo: <span class="mono">admin123</span></p>
+    <div class="field"><label for="a-pass">Kata laluan</label><input id="a-pass" type="password" required></div><div id="aerr"></div>
+    <button class="btn btn-primary btn-block btn-lg" style="margin-top:20px">Masuk</button></form></div>`;
+  $('#af').onsubmit=e=>{e.preventDefault();if($('#a-pass').value===db.settings.adminPass){setSession({role:'admin'});go('#/admin')}else $('#aerr').innerHTML=`<div class="alert alert-err">Kata laluan salah.</div>`};
+}
+function pageAdmin(tab){
+  const items=[['apps','Aplikasi'],['ejen','Ejen'],['jualan','Jualan & kod'],['tetapan','Tetapan']];
+  const side=`<aside class="side"><div class="who"><b>Admin</b><span class="small muted">Pemilik portal</span></div>${items.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('#/admin/${k}')">${l}</button>`).join('')}</aside>`;
+  const tabbar=`<nav class="tabbar">${items.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('#/admin/${k}')">${l.split(' ')[0]}</button>`).join('')}</nav>`;
+  const rev=db.orders.reduce((s,o)=>s+o.price,0);const owed=db.orders.reduce((s,o)=>s+o.profit,0);
+  const fees=0;
+  let body='';
+  if(tab==='apps'){
+    body=`<div class="section-head" style="margin-bottom:0"><div><h1>Aplikasi</h1><p class="muted" style="margin-top:4px">Tetapkan harga ejen dan harga cadangan jualan.</p></div><button class="btn btn-primary" id="addapp">Tambah aplikasi</button></div>
+    <div class="stats">
+      <div class="stat"><div class="small muted">Ejen aktif</div><div class="v">${db.agents.filter(agentActive).length}</div></div>
+      <div class="stat"><div class="small muted">Jumlah jualan</div><div class="v">${db.orders.length}</div></div>
+      <div class="stat"><div class="small muted">Hasil jualan</div><div class="v">${rm(rev)}</div></div>
+      <div class="stat"><div class="small muted">Untung ejen</div><div class="v">${rm(owed)}</div></div>
+    </div>
+    <div class="table-card"><table class="mtable"><thead><tr><th>Aplikasi</th><th>Awalan kod</th><th class="num">Harga ejen</th><th class="num">Harga cadangan</th><th class="num">Terjual</th><th>Status</th><th></th></tr></thead><tbody>
+    ${db.apps.map(x=>`<tr><td data-l="Aplikasi"><b style="font-weight:500">${esc(x.name)}</b></td><td data-l="Awalan kod" class="mono">${esc(x.prefix)}</td><td class="num" data-l="Harga ejen">${rm(x.agentPrice)}</td><td class="num" data-l="Harga cadangan">${rm(x.retailPrice)}</td><td class="num" data-l="Terjual">${db.orders.filter(o=>o.appId===x.id).length}</td><td data-l="Status">${x.active?'<span class="pill pill-ok">Dijual</span>':'<span class="pill">Disembunyi</span>'}</td><td class="actions"><button class="btn btn-secondary btn-sm" data-edit="${x.id}">Ubah</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+  if(tab==='ejen'){
+    body=`<h1>Ejen</h1><p class="muted" style="margin-top:4px">${db.agents.length} ejen berdaftar.</p>
+    <div class="table-card" style="margin-top:20px">${db.agents.length?`<table class="mtable"><thead><tr><th>ID</th><th>Nama</th><th>Telefon</th><th>Pelan</th><th>Tamat</th><th class="num">Jualan</th><th class="num">Untung</th><th>Status</th><th></th></tr></thead><tbody>
+    ${db.agents.map(a=>{const os=db.orders.filter(o=>o.agentId===a.id);return `<tr><td class="mono" data-l="ID">${a.id}</td><td data-l="Nama">${esc(a.name)}</td><td data-l="Telefon">${esc(a.phone)}</td><td data-l="Pelan" style="text-transform:capitalize">${a.plan}</td><td data-l="Tamat">${fmtDate(a.expires)}</td><td class="num" data-l="Jualan">${os.length}</td><td class="num" data-l="Untung">${rm(os.reduce((s,o)=>s+o.profit,0))}</td><td data-l="Status">${a.status==='digantung'?'<span class="pill">Digantung</span>':agentActive(a)?'<span class="pill pill-ok">Aktif</span>':'<span class="pill pill-warn">Tamat</span>'}</td><td class="actions"><button class="btn btn-secondary btn-sm" data-sus="${a.id}">${a.status==='digantung'?'Aktifkan':'Gantung'}</button></td></tr>`}).join('')}
+    </tbody></table>`:'<div class="empty">Belum ada ejen mendaftar.</div>'}</div>`;
+  }
+  if(tab==='jualan'){
+    const os=[...db.orders].sort((x,y)=>y.date.localeCompare(x.date));
+    body=`<h1>Jualan & kod</h1><p class="muted" style="margin-top:4px">Semua pesanan dan kod pendaftaran yang dijana.</p>
+    <div style="margin-top:16px"><button class="btn btn-secondary btn-sm" id="csv" ${os.length?'':'disabled'}>Salin CSV</button></div>
+    <div class="table-card" style="margin-top:12px">${os.length?`<table class="mtable"><thead><tr><th>Tarikh</th><th>Aplikasi</th><th>Pembeli</th><th>Ejen</th><th>Kod</th><th class="num">Harga</th></tr></thead><tbody>
+    ${os.map(o=>`<tr><td data-l="Tarikh">${fmtDate(o.date)}</td><td data-l="Aplikasi">${esc(appById(o.appId)?.name||o.appId)}</td><td data-l="Pembeli">${esc(o.buyerName)}<div class="small muted">${esc(o.buyerEmail)}</div></td><td data-l="Ejen" class="mono">${o.agentId||'Terus'}</td><td data-l="Kod" class="mono small">${o.code}</td><td class="num" data-l="Harga">${rm(o.price)}</td></tr>`).join('')}
+    </tbody></table>`:'<div class="empty">Belum ada jualan.</div>'}</div>`;
+  }
+  if(tab==='tetapan'){
+    const f=db.settings.fees;
+    body=`<h1>Tetapan</h1><form class="card" id="setf" style="margin-top:20px;max-width:480px">
+      <div class="field" style="margin-top:0"><label for="s-b">Yuran ejen bulanan (RM)</label><input id="s-b" type="number" min="0" value="${f.bulanan}"></div>
+      <div class="field"><label for="s-t">Yuran ejen tahunan (RM)</label><input id="s-t" type="number" min="0" value="${f.tahunan}"></div>
+      <button class="btn btn-primary" style="margin-top:18px">Simpan</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <p class="small muted">Set semula padam semua ejen dan jualan demo.</p>
+      <button type="button" class="btn btn-secondary" style="margin-top:10px" id="reset">Set semula data demo</button>
+    </form>`;
+  }
+  $('#app').innerHTML=`<div class="dash">${side}<main class="main">${body}</main></div>${tabbar}`;
+  $('#addapp')&&($('#addapp').onclick=()=>appForm());
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>appForm(appById(b.dataset.edit)));
+  document.querySelectorAll('[data-sus]').forEach(b=>b.onclick=()=>{const a=agentById(b.dataset.sus);a.status=a.status==='digantung'?'aktif':'digantung';save();pageAdmin('ejen')});
+  $('#setf')&&($('#setf').onsubmit=e=>{e.preventDefault();db.settings.fees={bulanan:Math.max(0,+$('#s-b').value),tahunan:Math.max(0,+$('#s-t').value)};save();toast('Tetapan disimpan')});
+  $('#reset')&&($('#reset').onclick=()=>modal(`<h2 style="font-size:18px">Set semula data demo?</h2><p class="muted" style="margin-top:8px">Semua ejen, jualan dan kod akan dipadam.</p><div style="display:flex;gap:8px;margin-top:18px"><button class="btn btn-primary" id="yes">Ya, set semula</button><button class="btn btn-secondary" data-close>Batal</button></div>`)||($('#yes').onclick=()=>{db=seed();save();closeModal();toast('Data diset semula');pageAdmin('tetapan')}));
+  $('#csv')&&($('#csv').onclick=()=>{
+    const rows=[['Tarikh','Aplikasi','Pembeli','E-mel','Telefon','Ejen','Kod','Harga','Untung ejen']].concat(db.orders.map(o=>[o.date,appById(o.appId)?.name,o.buyerName,o.buyerEmail,o.buyerPhone,o.agentId||'',o.code,o.price,o.profit]));
+    const csv=rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    copy(csv);
+  });
+}
+function appForm(x){
+  const isNew=!x;x=x||{name:'',prefix:'',desc:'',features:[],agentPrice:10,retailPrice:20,active:true};
+  modal(`<h2 style="font-size:18px">${isNew?'Tambah aplikasi':'Ubah '+esc(x.name)}</h2>
+  <form id="apf" novalidate>
+    <div class="field"><label for="p-name">Nama</label><input id="p-name" value="${esc(x.name)}" required></div>
+    <div class="field"><label for="p-prefix">Awalan kod (3 huruf)</label><input id="p-prefix" maxlength="4" value="${esc(x.prefix)}" required><div class="help">Contoh: EDU menghasilkan kod EDU-XXXX-XXXX-XXXX</div></div>
+    <div class="field"><label for="p-desc">Penerangan ringkas</label><input id="p-desc" value="${esc(x.desc)}"></div>
+    <div class="field"><label for="p-feat">Ciri (pisah dengan koma)</label><input id="p-feat" value="${esc(x.features.join(', '))}"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label for="p-ap">Harga ejen (RM)</label><input id="p-ap" type="number" min="0" value="${x.agentPrice}"></div>
+      <div class="field"><label for="p-rp">Harga cadangan (RM)</label><input id="p-rp" type="number" min="0" value="${x.retailPrice}"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="p-act" ${x.active?'checked':''}> Dijual di laman</label>
+    <div id="perr"></div>
+    <div style="display:flex;gap:8px;margin-top:18px"><button class="btn btn-primary">Simpan</button><button type="button" class="btn btn-secondary" data-close>Batal</button></div>
+  </form>`);
+  $('#apf').onsubmit=e=>{e.preventDefault();
+    const name=$('#p-name').value.trim(),prefix=$('#p-prefix').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),ap=+$('#p-ap').value,rp=+$('#p-rp').value;
+    if(!name||prefix.length<2)return $('#perr').innerHTML='<div class="alert alert-err">Isi nama dan awalan kod.</div>';
+    if(rp<ap)return $('#perr').innerHTML='<div class="alert alert-err">Harga cadangan mesti sama atau lebih tinggi dari harga ejen.</div>';
+    Object.assign(x,{name,prefix,desc:$('#p-desc').value.trim(),features:$('#p-feat').value.split(',').map(s=>s.trim()).filter(Boolean),agentPrice:ap,retailPrice:rp,active:$('#p-act').checked});
+    if(isNew){x.id=name.toLowerCase().replace(/[^a-z0-9]+/g,'')+(db.apps.length);x.color=COLORS[db.apps.length%COLORS.length];db.apps.push(x)}
+    save();closeModal();pageAdmin('apps');toast('Aplikasi disimpan');
+  };
+}
+
+render();
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
 </body>
 </html>
